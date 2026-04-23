@@ -1,0 +1,17 @@
+.glow-btn {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.1);
+  }
+}
+
+.glow-btn:hover {
+  animation: none;
+  filter: brightness(1.15);
+}

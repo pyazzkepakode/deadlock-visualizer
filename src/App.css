@@ -1,0 +1,211 @@
+/* ─── App Container ─────────────────────────────────────────────────────────── */
+.app-container {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ─── Intro Page Styles ─────────────────────────────────────────────────────── */
+.intro-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.intro-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #0a0a0a 0%,
+    #1a0033 25%,
+    #330066 50%,
+    #1a0033 75%,
+    #0a0a0a 100%
+  );
+}
+
+/* Horizontal glow effect */
+.intro-background::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1200px;
+  height: 300px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.3) 20%,
+    rgba(147, 51, 234, 0.4) 50%,
+    rgba(168, 85, 247, 0.3) 80%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-title {
+  font-size: 6rem;
+  font-weight: 900;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 
+    0 0 10px rgba(168, 85, 247, 0.5),
+    0 0 20px rgba(168, 85, 247, 0.3),
+    0 0 30px rgba(147, 51, 234, 0.2);
+  letter-spacing: 2px;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(168, 85, 247, 0.5),
+      0 0 20px rgba(168, 85, 247, 0.3),
+      0 0 30px rgba(147, 51, 234, 0.2);
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(168, 85, 247, 0.8),
+      0 0 30px rgba(168, 85, 247, 0.6),
+      0 0 40px rgba(147, 51, 234, 0.4),
+      0 0 50px rgba(147, 51, 234, 0.2);
+  }
+}
+
+.intro-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #c4b5fd;
+  margin: 1rem 0 0 0;
+  text-transform: uppercase;
+}
+
+.intro-tagline {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 2.5rem 0 0 0;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 
+    0 0 10px rgba(168, 85, 247, 0.8),
+    0 0 20px rgba(168, 85, 247, 0.6),
+    0 0 30px rgba(147, 51, 234, 0.4),
+    0 0 40px rgba(147, 51, 234, 0.2);
+  animation: textGlow 3s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(168, 85, 247, 0.8),
+      0 0 20px rgba(168, 85, 247, 0.6),
+      0 0 30px rgba(147, 51, 234, 0.4);
+    transform: scale(1);
+    color: #ffffff;
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(168, 85, 247, 1),
+      0 0 35px rgba(168, 85, 247, 0.8),
+      0 0 50px rgba(147, 51, 234, 0.6),
+      0 0 65px rgba(147, 51, 234, 0.4);
+    transform: scale(1.02);
+    color: #e9d5ff;
+  }
+}
+
+.intro-cta {
+  font-size: 0.9rem;
+  color: #a78bfa;
+  margin: 3rem 0 0 0;
+  animation: pulse 2s ease-in-out infinite;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(167, 139, 250, 0.4);
+}
+
+.glow-text-purple {
+  text-shadow: 
+    0 0 10px rgba(168, 85, 247, 0.8),
+    0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.glow-text-red {
+  text-shadow: 
+    0 0 10px rgba(239, 68, 68, 0.8),
+    0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.glow-text-green {
+  text-shadow: 
+    0 0 10px rgba(34, 197, 94, 0.8),
+    0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ─── App Slide-In Animation ─────────────────────────────────────────────────── */
+.app-slide-in {
+  width: 100%;
+  height: 100%;
+  animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ─── Responsive Design ─────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .intro-title {
+    font-size: 3.5rem;
+  }
+
+  .intro-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  .intro-tagline {
+    font-size: 0.95rem;
+  }
+}
